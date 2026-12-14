@@ -24,6 +24,17 @@ export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? "G-NVGJ8VV6VF";
  */
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "4742237319433695";
 
+/**
+ * Server-side copies of Meta events.
+ *
+ * The dataset is connected to "Conversions API with Meta" in Events Manager,
+ * so Meta already receives a server-side copy of every pixel event and nothing
+ * else is needed. Our own relay (/api/track) is a second, optional route: set
+ * NEXT_PUBLIC_META_SERVER_RELAY=true together with META_CAPI_ACCESS_TOKEN to
+ * use it (for example to add hashed form details from the server).
+ */
+export const META_SERVER_RELAY = process.env.NEXT_PUBLIC_META_SERVER_RELAY === "true";
+
 /** Graph API version used for server-side events. */
 export const META_GRAPH_VERSION = process.env.META_GRAPH_VERSION ?? "v26.0";
 
