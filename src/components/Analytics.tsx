@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { GA4_ID, META_PIXEL_ID } from "@/config/analytics";
+import { ANALYTICS_ANY_HOST, ANALYTICS_HOSTS, GA4_ID, META_PIXEL_ID } from "@/config/analytics";
 import { adsTrackingAllowed, newEventId, sendServerEvent, track } from "@/lib/track";
 
 /**
@@ -11,6 +11,11 @@ import { adsTrackingAllowed, newEventId, sendServerEvent, track } from "@/lib/tr
  *
  * Rendered once in the root layout. Renders nothing.
  */
+
+/** True on the live site only, so preview builds and localhost stay out of the data. */
+function onTrackedHost(): boolean {
+  return ANALYTICS_ANY_HOST || ANALYTICS_HOSTS.includes(window.location.hostname);
+}
 
 function loadScript(src: string) {
   const s = document.createElement("script");
@@ -170,7 +175,7 @@ export function Analytics() {
   const isInternalScreen = pathname.startsWith("/menu/tv");
 
   useEffect(() => {
-    if (isInternalScreen) return;
+    if (isInternalScreen || !onTrackedHost()) return;
     // Both initialisers are safe to call more than once.
     initGa4();
     initMetaPixel();
@@ -180,7 +185,7 @@ export function Analytics() {
 
   // Runs on first load and on every client-side navigation.
   useEffect(() => {
-    if (isInternalScreen) return;
+    if (isInternalScreen || !onTrackedHost()) return;
     trackPageView(pathname);
   }, [pathname, isInternalScreen]);
 

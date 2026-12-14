@@ -35,6 +35,14 @@ export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "474223731
  */
 export const META_SERVER_RELAY = process.env.NEXT_PUBLIC_META_SERVER_RELAY === "true";
 
+/**
+ * Hostnames that count as the real site. Tracking stays off everywhere else
+ * (Vercel/Amplify preview builds, localhost) so test traffic never reaches the
+ * reports. Set NEXT_PUBLIC_ANALYTICS_ANY_HOST=true to test on another host.
+ */
+export const ANALYTICS_HOSTS = ["www.thepitabowl.com", "thepitabowl.com"];
+export const ANALYTICS_ANY_HOST = process.env.NEXT_PUBLIC_ANALYTICS_ANY_HOST === "true";
+
 /** Graph API version used for server-side events. */
 export const META_GRAPH_VERSION = process.env.META_GRAPH_VERSION ?? "v26.0";
 
