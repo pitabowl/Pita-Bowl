@@ -18,10 +18,11 @@
 export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? "G-NVGJ8VV6VF";
 
 /**
- * Meta Pixel / dataset ID (numeric string). Empty until the dataset exists in
- * Meta Events Manager; while empty, nothing Meta-related loads or sends.
+ * Meta Pixel / dataset ID for the "Pita Bowl" dataset in Meta Events Manager
+ * (business portfolio "thepitabowl"). Set NEXT_PUBLIC_META_PIXEL_ID to an
+ * empty string to switch everything Meta-related off.
  */
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "4742237319433695";
 
 /** Graph API version used for server-side events. */
 export const META_GRAPH_VERSION = process.env.META_GRAPH_VERSION ?? "v26.0";
