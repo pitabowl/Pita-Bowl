@@ -4,14 +4,19 @@
  * One call fans an event out to:
  *  - Google Analytics 4 (gtag)
  *  - the Meta Pixel in the browser
- *  - our own /api/track endpoint, which forwards the same event to Meta's
- *    Conversions API. Browser and server copies share an event ID so Meta
- *    counts them once.
+ *  - optionally, our own /api/track endpoint, which forwards the same event to
+ *    Meta's Conversions API (see META_SERVER_RELAY). Browser and server copies
+ *    share an event ID so Meta counts them once.
  *
  * Advertising tracking (Meta) is skipped when the visitor's browser sends a
  * Global Privacy Control signal or they opted out on the privacy page.
  */
-import { ADS_OPT_OUT_COOKIE, META_PIXEL_ID, type MetaServerEvent } from "@/config/analytics";
+import {
+  ADS_OPT_OUT_COOKIE,
+  META_PIXEL_ID,
+  META_SERVER_RELAY,
+  type MetaServerEvent,
+} from "@/config/analytics";
 
 type Params = Record<string, string | number | boolean | undefined>;
 
@@ -64,6 +69,8 @@ export function sendServerEvent(
   params?: Params,
   user?: TrackOptions["user"]
 ): void {
+  // Off by default: Meta's own server-side connection already covers this.
+  if (!META_SERVER_RELAY) return;
   try {
     void fetch("/api/track", {
       method: "POST",
