@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/track";
 
 export function CateringForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -33,6 +34,14 @@ export function CateringForm() {
         }),
       });
       if (!res.ok) throw new Error("Submit failed");
+      track({
+        ga: { name: "generate_lead", params: { form_name: "catering" } },
+        meta: { name: "Lead", params: { content_name: "catering_request" } },
+        user: {
+          email: String(data.get("email") ?? ""),
+          phone: String(data.get("phone") ?? ""),
+        },
+      });
       setStatus("done");
       form.reset();
     } catch {

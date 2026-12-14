@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/track";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -35,6 +36,11 @@ export function ContactForm() {
         body,
       });
       if (!res.ok) throw new Error("Submit failed");
+      track({
+        ga: { name: "generate_lead", params: { form_name: "contact" } },
+        meta: { name: "Lead", params: { content_name: "contact_form" } },
+        user: { email: String(data.get("email") ?? "") },
+      });
       setStatus("done");
       form.reset();
     } catch {

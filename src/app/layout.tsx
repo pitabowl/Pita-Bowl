@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileOrderBar } from "@/components/MobileOrderBar";
 import { JsonLdRestaurant } from "@/components/JsonLdRestaurant";
+import { Analytics } from "@/components/Analytics";
 import { SITE_URL } from "@/config/links";
 import { BUSINESS } from "@/lib/seo";
 
@@ -49,6 +50,7 @@ export default function RootLayout({
         <main className="flex-1 pb-24 lg:pb-0">{children}</main>
         <Footer />
         <MobileOrderBar />
+        <Analytics />
       </body>
     </html>
   );
