@@ -10,7 +10,8 @@
     "build:godaddy": "BUILD_FOR_GODADDY=1 next build",
     "start": "next start",
     "lint": "next lint",
-    "export-tv-menu": "node scripts/export-tv-menu.mjs"
+    "export-tv-menu": "node scripts/export-tv-menu.mjs",
+    "test:toast-meta-sync": "node --test scripts/toast-meta-sync/test/sync.test.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-sesv2": "^3.1161.0",

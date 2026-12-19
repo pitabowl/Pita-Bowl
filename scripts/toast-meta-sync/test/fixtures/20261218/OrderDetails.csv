@@ -1,0 +1,9 @@
+﻿Location,Order Id,Order #,Checks,Opened,# of Guests,Server,Revenue Center,Dining Options,Discount Amount,Amount,Tax,Tip,Gratuity,Total,Voided,Paid,Closed,Order Source
+Sample Cafe,9001,101,C9001,12/18/26 12:01 PM,1,Counter,Front,Take Out,0.00,24.50,1.90,3.00,0.00,29.40,false,12/18/26 12:05 PM,12/18/26 12:06 PM,In store
+Sample Cafe,9002,102,C9002,12/18/26 5:40 PM,1,Online,Online,Online Ordering - Takeout,0.00,31.00,2.40,0.00,0.00,33.40,false,12/18/26 5:41 PM,12/18/26 6:02 PM,Online
+Sample Cafe,9003,103,C9003,12/18/26 6:10 PM,1,Online,Online,DoorDash - Delivery,0.00,22.00,1.71,0.00,0.00,23.71,false,12/18/26 6:10 PM,12/18/26 6:35 PM,API
+Sample Cafe,9004,104,C9004,12/18/26 1:00 PM,1,Counter,Front,Take Out,0.00,15.00,1.16,0.00,0.00,16.16,true,12/18/26 1:02 PM,12/18/26 1:10 PM,In store
+Sample Cafe,9005,105,C9005,12/18/26 2:00 PM,1,Counter,Front,Dine In,0.00,12.75,0.99,0.00,0.00,13.74,false,12/18/26 2:01 PM,12/18/26 2:30 PM,In store
+Sample Cafe,9006,106,C9006,12/18/26 3:00 PM,1,Counter,Front,Take Out,12.00,0.00,0.00,0.00,0.00,0.00,false,12/18/26 3:01 PM,12/18/26 3:02 PM,In store
+Sample Cafe,9007,107,C9007,12/18/26 4:00 PM,1,Counter,Front,Take Out,0.00,18.00,1.40,0.00,0.00,19.40,false,12/18/26 4:01 PM,12/18/26 4:05 PM,In store
+Sample Cafe,9008,108,C9008,12/18/26 7:10 PM,1,Counter,Front,Take Out,0.00,9.50,0.74,0.00,0.00,10.24,false,12/18/26 7:12 PM,12/18/26 7:15 PM,In store

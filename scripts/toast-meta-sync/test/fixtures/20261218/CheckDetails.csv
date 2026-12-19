@@ -1,0 +1,9 @@
+Customer Id,Customer,Customer Phone,Customer Email,Location Code,Opened Date,Opened Time,Item Description,Server,Tax,Tender,Check Id,Check #,Total
+,"Lee, Pat",,,,12/18/26,12:01 PM,"Bowl ""no onions"", Fries",Counter,1.90,Credit,C9001,1,29.40
+cust-42,Jordan Rivera,(858) 555-0142,jordan.rivera@example.com,,12/18/26,5:40 PM,Cali Shawarma Wrap,Online,2.40,Credit,C9002,1,33.40
+,DoorDash Customer,,relay123@doordash.com,,12/18/26,6:10 PM,Shawarma Fries,Online,1.71,Other,C9003,1,23.71
+,Void Guest,,void.guest@example.com,,12/18/26,1:00 PM,Earth Bowl,Counter,1.16,Credit,C9004,1,16.16
+,,,,,12/18/26,2:00 PM,Falafel Wrap,Counter,0.99,Cash,C9005,1,13.74
+,Comp Guest,,comp.guest@example.com,,12/18/26,3:00 PM,Baklava,Counter,0.00,,C9006,1,0.00
+,Refund Guest,,refund.guest@example.com,,12/18/26,4:00 PM,Chicken Bowl,Counter,1.40,Credit,C9007,1,19.40
+,,,,,12/18/26,7:10 PM,Hummus,Counter,0.74,Credit,C9008,1,10.24

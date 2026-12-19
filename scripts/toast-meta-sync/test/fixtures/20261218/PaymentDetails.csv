@@ -1,0 +1,9 @@
+Payment Id,Order Id,Order #,Paid Date,Order Date,Check Id,Check #,Dining Option,Amount,Tip,Gratuity,Total,Refunded,Refund Date,Refund Amount,Void Date,Status,Type,Email,Phone,Receipt,Source
+P1,9001,101,12/18/26 12:05 PM,12/18/26,C9001,1,Take Out,26.40,3.00,0.00,29.40,No,,,,CAPTURED,Credit, Pat.Lee@Example.com ,,Email,In store
+P2,9002,102,12/18/26 5:41 PM,12/18/26,C9002,1,Online Ordering - Takeout,33.40,0.00,0.00,33.40,No,,,,CAPTURED,Credit,jordan.rivera@example.com,858-555-0142,Email,Online
+P3,9003,103,12/18/26 6:10 PM,12/18/26,C9003,1,DoorDash - Delivery,23.71,0.00,0.00,23.71,No,,,,CAPTURED,Other,,,,API
+P4,9004,104,12/18/26 1:02 PM,12/18/26,C9004,1,Take Out,16.16,0.00,0.00,16.16,No,,,12/18/26 1:10 PM,VOIDED,Credit,void.guest@example.com,,Email,In store
+P5,9005,105,12/18/26 2:01 PM,12/18/26,C9005,1,Dine In,13.74,0.00,0.00,13.74,No,,,,CAPTURED,Cash,,,,In store
+P6,9006,106,12/18/26 3:01 PM,12/18/26,C9006,1,Take Out,0.00,0.00,0.00,0.00,No,,,,CAPTURED,Other,comp.guest@example.com,,Email,In store
+P7,9007,107,12/18/26 4:01 PM,12/18/26,C9007,1,Take Out,19.40,0.00,0.00,19.40,Yes,12/18/26 4:30 PM,19.40,,CAPTURED,Credit,refund.guest@example.com,,Email,In store
+P8,9008,108,12/18/26 7:12 PM,12/18/26,C9008,1,Take Out,10.24,0.00,0.00,10.24,No,,,,CAPTURED,Credit,,858.555.0199,Text,In store

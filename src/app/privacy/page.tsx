@@ -7,7 +7,7 @@ import { PrivacyChoices } from "@/components/PrivacyChoices";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "How Pita Bowl handles information you share through our website, contact and catering forms, and online ordering.",
+    "How Pita Bowl handles information you share through our website, contact and catering forms, online ordering and orders at the restaurant.",
   path: "/privacy",
 });
 
@@ -23,12 +23,13 @@ export default function PrivacyPage() {
         <div className="rounded-3xl border border-border/50 bg-card p-10 md:p-16 shadow-xl">
           <h1 className="text-4xl font-bold mb-4">Privacy Policy</h1>
           <p className="text-sm text-muted-foreground uppercase tracking-wide mb-8">
-            Last updated: December 13, 2026
+            Last updated: December 19, 2026
           </p>
 
           <p className={p}>
             This policy explains what information Pita Bowl (3833 Mission Blvd, San Diego, CA
-            92109) collects through thepitabowl.com, how we use it, and the choices you have.
+            92109) collects through thepitabowl.com and when you order from us, how we use it,
+            and the choices you have.
           </p>
 
           <h2 className={h2}>Information we collect</h2>
@@ -43,6 +44,13 @@ export default function PrivacyPage() {
               pages run by Toast, our ordering provider. Toast collects your order, contact and
               payment details under its own privacy policy and passes us what we need to prepare
               your order.
+            </li>
+            <li>
+              <strong className="text-foreground">Orders and receipts.</strong> When you order at
+              the counter or online, our point-of-sale system (also Toast) records what you
+              bought, when, and the total. If you order online, join our rewards program or ask
+              for an emailed or texted receipt, it also records the email address or phone number
+              you give us.
             </li>
             <li>
               <strong className="text-foreground">How the site is used.</strong> Like most
@@ -86,6 +94,15 @@ export default function PrivacyPage() {
             Toast&apos;s ordering pages may also report order activity to Google Analytics and
             Meta on our behalf, subject to the privacy choices you make on those pages.
           </p>
+          <p className={p}>
+            To learn whether our ads lead to orders, we also send Meta a daily record of orders
+            placed at the restaurant or online that have an email address or phone number
+            attached. Each record has the order&apos;s time, total and order number, plus your
+            email address, phone number and name, which are scrambled (hashed) before they leave
+            our systems. Meta uses these records to tell whether people who saw our ads later
+            ordered from us, and to improve which people see our ads. We don&apos;t send what you
+            ordered, your payment details, or orders placed through delivery apps.
+          </p>
 
           <h2 className={h2}>Your choices</h2>
           <p className={p}>
@@ -97,6 +114,12 @@ export default function PrivacyPage() {
             <li>
               You can block or delete cookies in your browser settings. The site still works
               without them.
+            </li>
+            <li>
+              To keep your orders out of the records we send Meta, email or call us (details
+              below) with the email address or phone number you use when ordering, and we will
+              add it to our do-not-share list. The control above can&apos;t do this, because these
+              records come from our point-of-sale system, not your browser.
             </li>
             <li>
               Google offers a{" "}
@@ -117,20 +140,24 @@ export default function PrivacyPage() {
           <h2 className={h2}>Who we share information with</h2>
           <p className={p}>
             We do not sell your personal information for money. We share it only with the
-            companies that help us run the business: Toast (online ordering), Google and Meta
-            (analytics and advertising, as described above) and Amazon Web Services (website
-            hosting and form email). We may also disclose information when the law requires it.
+            companies that help us run the business: Toast (online ordering and our
+            point-of-sale system), Google and Meta (analytics and advertising, as described
+            above), Amazon Web Services (website hosting and form email) and GitHub (which runs
+            the daily job that sends order records to Meta). We may also disclose information
+            when the law requires it.
           </p>
           <p className={p}>
             Some privacy laws, including California&apos;s, treat passing information to an
             advertising partner such as Meta as &ldquo;sharing&rdquo;. You can opt out of that
-            with the control above.
+            with the control above, and for order records by asking us to add you to our
+            do-not-share list.
           </p>
 
           <h2 className={h2}>How long we keep it</h2>
           <p className={p}>
             We keep form messages for as long as we need them to respond and keep our records.
-            Analytics data is kept by Google for up to 14 months.
+            Analytics data is kept by Google for up to 14 months. The copies of order records
+            used to report to Meta are deleted at the end of each daily run.
           </p>
 
           <h2 className={h2}>Children</h2>
