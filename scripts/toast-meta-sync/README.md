@@ -14,7 +14,7 @@ One event per Toast order:
 | Field | Value |
 |---|---|
 | `event_name` | `Purchase` |
-| `event_id` | `toast_order_<Toast order ID>`, so an order sent twice is counted once |
+| `event_id` | `toast_order_<Toast order ID>`; Meta drops a repeat of the same order sent within 48 hours |
 | `event_time` | when the order closed (Pacific time) |
 | `action_source` | `physical_store` for every order. Meta requires browser details for `website` events, and Toast's files don't have them. |
 | `custom_data` | order total before tax and tip, `USD`, order ID, and `order_channel` (`in_store` or `online`) |
@@ -58,8 +58,9 @@ are too); downloaded files are deleted at the end of each run and never uploaded
    send Meta's Limited Data Use flag.
 5. **First runs:** Actions → *Toast to Meta purchases* → *Run workflow*:
    1. with **Dry run** ticked: check the counts and the column names it found;
-   2. with a **test event code** from Events Manager → Test events: the events show there and are
-      not counted in reports;
+   2. with the **physical store test event code** from Events Manager → Test events, while that
+      tab is open: yesterday's real orders show up there as they arrive. They still count as real
+      purchases, so never send made-up orders this way;
    3. then leave it to the daily schedule.
 6. **Ads Manager:** once the dataset shows in-store purchases, open each running ad's *Tracking*
    section, tick the Pita Bowl dataset under *Offline events*, and publish only that change.
@@ -69,7 +70,8 @@ are too); downloaded files are deleted at the end of each run and never uploaded
 - Runs every day at 14:15 UTC and sends the previous business date.
 - If a run fails, GitHub emails the account that last changed the workflow. Rerun it with the
   date filled in within 7 days (Toast deletes export files after 7 days; Meta accepts in-store
-  purchases up to 62 days old).
+  purchases up to 62 days old). Only rerun dates that failed: Meta ignores a repeated order only
+  within 48 hours of the first send.
 - GitHub pauses scheduled workflows in a public repository after 60 days without commits, and
   emails before it does. Re-enable it in the Actions tab.
 
@@ -113,4 +115,4 @@ node scripts/toast-meta-sync/sync.mjs --dir <folder with YYYYMMDD subfolders> --
 | `META_LDU` | `true` adds Meta's Limited Data Use flag (California) |
 | `TOAST_TIMEZONE` | Restaurant time zone, default `America/Los_Angeles` |
 | `--include-delivery-apps` | Also send DoorDash/Uber Eats/Grubhub orders (off by default) |
-| `--test-event-code CODE` | Send as Meta test events only |
+| `--test-event-code CODE` | Also show the events in Events Manager → Test events (they still count as real) |
